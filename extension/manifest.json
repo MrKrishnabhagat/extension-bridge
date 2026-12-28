@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Extension Bridge",
+  "version": "0.1.0",
+  "description": "Let your AI agent open and operate the browser extensions you already have. You approve each one.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1DZC04J/tIjyHBGyKSAP9WbnPHOTy5w80Ugk8KJe47R0axQr4hXUMwggN40mttnsrm4qo4XPYRKraMP7Jmf5RaUBUqbrkMwxcTB1ba9o2KlFs9Haf2Nl5BDEO4SbghwSSIvVGRjEG7kghDJDOVxkfDSsPYtMUCl1yKjebchjO7CBOvifbD4aUgRqnHIVSAir5SMZRTbNftQac6RFjFdYKJn+76cRjbP9lM8UCxcXsk5SuG1X3JBebsHteyOhvn1HIZRh/J6V3bYWUrmkrtJFXZ2BMdb7wGV8prvbMQIaa9cmdo34h39oJlVGfId8DxFXAjSMHk/neLyFd5cZQfqBPwIDAQAB",
+  "minimum_chrome_version": "139",
+  "permissions": [
+    "debugger",
+    "management",
+    "nativeMessaging",
+    "storage",
+    "alarms",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "bg.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "app.html",
+    "default_title": "Browser Extension Bridge"
+  },
+  "options_ui": {
+    "page": "app.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "externally_connectable": {
+    "matches": [
+      "http://localhost/*",
+      "https://mrkrishnabhagat.github.io/*"
+    ]
+  }
+}

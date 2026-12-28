@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Quick Notes","version":"1.0","description":"Test extension","permissions":["storage","tabs"],"action":{"default_popup":"popup.html"},"options_page":"options.html","background":{"service_worker":"bg.js"}}

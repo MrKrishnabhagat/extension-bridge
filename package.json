@@ -1,0 +1,44 @@
+{
+  "name": "extension-bridge",
+  "version": "0.1.0",
+  "description": "Let your AI agent add and use browser extensions. MCP server, Claude Code plugin, and a web console for Claude in Chrome.",
+  "type": "module",
+  "bin": {
+    "extpilot": "bin/extpilot.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "extension",
+    "web",
+    "skills",
+    ".claude-plugin",
+    ".mcp.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/unit.test.mjs",
+    "build:addon": "node scripts/build-addon.mjs",
+    "test:e2e": "node --test --test-concurrency=1 test/e2e.test.mjs test/browser.test.mjs test/console.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "claude",
+    "claude-code",
+    "chrome-extension",
+    "browser-automation",
+    "ai-agents"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MrKrishnabhagat/extension-bridge.git"
+  },
+  "author": "Krishna Bhagat",
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

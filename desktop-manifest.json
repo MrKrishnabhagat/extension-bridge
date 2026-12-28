@@ -1,0 +1,106 @@
+{
+  "manifest_version": "0.3",
+  "name": "extension-bridge",
+  "display_name": "Browser Extension Bridge",
+  "version": "0.1.0",
+  "description": "Let Claude add and use the browser extensions you already have. You approve each one.",
+  "author": {
+    "name": "Krishna Bhagat",
+    "url": "https://github.com/MrKrishnabhagat"
+  },
+  "homepage": "https://github.com/MrKrishnabhagat/extension-bridge",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/extpilot.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/extpilot.mjs",
+        "serve",
+        "--setup"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "status",
+      "description": "Check connection"
+    },
+    {
+      "name": "open_browser",
+      "description": "Open developer browser"
+    },
+    {
+      "name": "list_extensions",
+      "description": "List extensions"
+    },
+    {
+      "name": "request_access",
+      "description": "Ask for access"
+    },
+    {
+      "name": "add_extension",
+      "description": "Suggest an extension"
+    },
+    {
+      "name": "open_extension",
+      "description": "Open extension"
+    },
+    {
+      "name": "trigger_extension",
+      "description": "Press extension icon"
+    },
+    {
+      "name": "list_views",
+      "description": "List open pages"
+    },
+    {
+      "name": "snapshot",
+      "description": "Read page"
+    },
+    {
+      "name": "click",
+      "description": "Click"
+    },
+    {
+      "name": "type_text",
+      "description": "Type"
+    },
+    {
+      "name": "select_option",
+      "description": "Choose option"
+    },
+    {
+      "name": "press_key",
+      "description": "Press key"
+    },
+    {
+      "name": "run_steps",
+      "description": "Run several steps"
+    },
+    {
+      "name": "screenshot",
+      "description": "Screenshot"
+    },
+    {
+      "name": "wait_for",
+      "description": "Wait for text"
+    },
+    {
+      "name": "close_view",
+      "description": "Close page"
+    }
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18"
+    }
+  }
+}

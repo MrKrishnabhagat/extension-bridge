@@ -1,0 +1,18 @@
+{
+  "name": "extension-bridge",
+  "version": "0.1.0",
+  "description": "Let Claude add and use the browser extensions you already have. You approve each one.",
+  "author": {
+    "name": "Krishna Bhagat",
+    "url": "https://github.com/MrKrishnabhagat"
+  },
+  "homepage": "https://github.com/MrKrishnabhagat/extension-bridge",
+  "repository": "https://github.com/MrKrishnabhagat/extension-bridge",
+  "license": "MIT",
+  "keywords": [
+    "browser",
+    "chrome",
+    "extensions",
+    "mcp"
+  ]
+}

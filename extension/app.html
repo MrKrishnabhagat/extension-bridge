@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Browser Extension Bridge</title><link rel="stylesheet" href="app.css"></head>
+<body>
+<header><img src="icons/48.png" alt=""><h1>Browser Extension Bridge</h1><button id="pause"></button></header>
+<section id="setup" aria-label="Setup"></section>
+<section id="requests" aria-label="Access requests"></section>
+<section>
+  <div class="row"><h2>Extensions</h2><input id="q" type="search" placeholder="Search" aria-label="Search extensions"></div>
+  <p class="hint"><b>Read</b> lets your agent open and look. <b>Full</b> also lets it click and type.</p>
+  <ul id="list"></ul>
+</section>
+<details class="risk" id="trustBox"></details>
+<details class="risk"><summary>Activity</summary><p class="hint">Kept locally in this browser (last 100 actions). Never uploaded.</p><button id="clearLog" type="button">Clear activity</button><ol id="log"></ol></details>
+<details id="risk" class="risk"></details>
+<script type="module" src="app.js"></script>
+</body></html>

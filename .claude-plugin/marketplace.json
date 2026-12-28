@@ -1,0 +1,14 @@
+{
+  "name": "extension-bridge",
+  "description": "Browser Extension Bridge: let your agent use your browser extensions",
+  "owner": {
+    "name": "Krishna Bhagat"
+  },
+  "plugins": [
+    {
+      "name": "extension-bridge",
+      "source": "./",
+      "description": "Let Claude add and use the browser extensions you already have. You approve each one."
+    }
+  ]
+}

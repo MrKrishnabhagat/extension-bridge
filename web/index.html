@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Browser Extension Bridge — let your AI use your browser extensions</title>
+<link rel="stylesheet" href="app.css">
+<style>
+.hero{padding:30px 0 10px}.hero h2{font-size:26px;letter-spacing:-.02em;margin:10px 0 6px}
+.hero p{color:var(--soft);max-width:60ch;margin:0}
+.steps{display:grid;gap:12px;margin:22px 0}
+.step{display:flex;gap:14px;padding:16px 18px;align-items:flex-start}
+.num{width:28px;height:28px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--line);color:var(--soft)}
+.step.done .num{background:var(--ok);color:var(--brand-ink)}
+.step.todo .num{background:var(--warn);color:#fff}
+.step .body{flex:1}.step .body b{display:block;margin-bottom:2px}
+.step .body p{margin:0;color:var(--soft);font-size:13.5px}
+.step code{font:13px ui-monospace,Menlo,monospace;background:rgba(0,0,0,.06);padding:1px 6px;border-radius:5px}
+@media(prefers-color-scheme:dark){.step code{background:rgba(255,255,255,.08)}}
+.cta{display:flex;gap:10px;align-items:center;margin:8px 0 40px;flex-wrap:wrap}
+.foot{color:var(--faint);font-size:12.5px;padding:0 0 40px}
+</style></head><body>
+<div class="wrap">
+  <div class="brandbar"><img src="icon.png" alt=""><h1>Browser Extension Bridge</h1><span class="tag">beta</span>
+    <span id="pill" class="pill"><span class="dot"></span><span id="pillText">Checking…</span></span></div>
+  <section class="hero"><h2>Let your AI use the browser extensions you already have.</h2>
+    <p>Browser Extension Bridge gives Claude a safe way to open and operate your Chrome extensions — you approve each one. Finish the three steps below, then open the console and ask away.</p></section>
+  <div id="steps" class="steps"></div>
+  <div class="cta"><a class="btn primary" href="console.html">Open the console →</a><button id="recheck">Re-check</button></div>
+  <p class="foot">Open source · <a href="https://github.com/MrKrishnabhagat/extension-bridge">GitHub</a> · Password managers, wallets and authenticators are always blocked. The Chrome setting in step 2 lowers extension isolation for this whole profile — see SECURITY.md.</p>
+</div>
+<script>
+const EXT_ID='effopghoaghpjondglgiakhbkalifipe';
+const send=(m,p={})=>new Promise((ok,no)=>{if(!window.chrome?.runtime?.sendMessage)return no(Error('x'));chrome.runtime.sendMessage(EXT_ID,{method:m,params:p},r=>{const e=chrome.runtime.lastError;if(e)return no(Error('x'));r?.error?no(Error(r.error)):ok(r.result)})});
+const STEPS=[
+ {b:'Install the extension',p:'Open <code>chrome://extensions</code>, turn on Developer mode, click “Load unpacked”, and choose the <code>extension/</code> folder.'},
+ {b:'Turn on one Chrome setting',p:'Open <code>chrome://flags/#extensions-on-extension-urls</code>, set it to Enabled, and relaunch Chrome.'},
+ {b:'Approve an extension',p:'Click the Browser Extension Bridge icon in the toolbar and set an extension to Read or Full.'},
+];
+function paint(state){ // state: array of 'done'|'todo'|'wait'
+ document.getElementById('steps').replaceChildren(...STEPS.map((s,i)=>{
+  const d=document.createElement('div');d.className='step card '+(state[i]||'wait');
+  d.innerHTML=`<div class="num">${state[i]==='done'?'✓':i+1}</div><div class="body"><b>${s.b}</b><p>${s.p}</p></div>`;return d;}));
+}
+async function check(){
+ let s=null;try{s=await send('status')}catch{}
+ const pill=document.getElementById('pill');const pt=document.getElementById('pillText');
+ if(!s){paint(['todo','wait','wait']);pill.className='pill warn';pt.textContent='Not installed';return;}
+ const flag=s.chrome_flag==='on';const approved=s.allowed.length>0;
+ paint(['done',flag?'done':'todo',approved?'done':(flag?'todo':'wait')]);
+ if(flag&&approved){pill.className='pill ok';pt.textContent='Ready · '+s.allowed.length+' allowed';}
+ else{pill.className='pill warn';pt.textContent=flag?'Approve an extension':'Chrome setting off';}
+}
+document.getElementById('recheck').onclick=check;check();
+</script></body></html>
