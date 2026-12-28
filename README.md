@@ -50,11 +50,11 @@ Browser agents can click around websites, but not your extensions — Chrome blo
 
 Claude in Chrome can't open `chrome-extension://` pages, so it drives a normal web page instead — **the console**:
 
-👉 **https://mrkrishnabhagat.github.io/extension-bridge/console.html**
+👉 **https://insquad.in/extension-bridge/console.html**
 
 Tell Claude in Chrome:
 
-> *"Open https://mrkrishnabhagat.github.io/extension-bridge/console.html, then open Proton VPN and connect to the United States."*
+> *"Open https://insquad.in/extension-bridge/console.html, then open Proton VPN and connect to the United States."*
 
 No terminal, no local server. (Prefer to self-host? Enable Pages on your fork — a workflow is included — or serve `web/` on `localhost`, then add your origin under **Trusted console pages** in the popup.)
 

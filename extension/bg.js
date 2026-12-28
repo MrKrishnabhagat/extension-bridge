@@ -11,7 +11,7 @@ const withTimeout = (p, ms, what) => {
 
 /* ---------- saved state ---------- */
 
-const DEFAULT_TRUSTED = ['https://mrkrishnabhagat.github.io'];
+const DEFAULT_TRUSTED = ['https://insquad.in', 'http://insquad.in', 'https://mrkrishnabhagat.github.io'];
 const isLocalhost = (o) => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o || '');
 const normOrigin = (v) => { try { const u = new URL(String(v).trim()); return u.protocol === 'https:' || (u.protocol === 'http:' && isLocalhost(u.origin)) ? u.origin : null; } catch { return null; } };
 const load = async () => ({ access: {}, requests: {}, wanted: {}, log: [], paused: false, flag: 'unknown', trusted: DEFAULT_TRUSTED, allowLocalhost: true, ...(await chrome.storage.local.get(['access', 'requests', 'wanted', 'log', 'paused', 'flag', 'trusted', 'allowLocalhost'])) });

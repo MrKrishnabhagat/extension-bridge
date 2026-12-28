@@ -28,7 +28,7 @@ Use the tools directly:
 
 **B. You are driving a browser (e.g. Claude in Chrome) and have no Browser Extension Bridge MCP tools.**
 Claude in Chrome can't open `chrome-extension://` pages, so use the **web console** — an ordinary page you can read and click:
-1. Open the console URL: `https://mrkrishnabhagat.github.io/extension-bridge/console.html` (or the user's own host).
+1. Open the console URL: `https://insquad.in/extension-bridge/console.html` (or the user's own host).
 2. Read it. Each installed extension shows an **Open** button. Click the one you want.
 3. The extension's controls appear as **labelled buttons** — click the button whose label is the action (e.g. "Connect to United States", "On"). For text fields, type into the input and click "Enter in …".
 4. Use the **Refresh** button to re-read state; the view is a snapshot and only updates on an action or refresh.
